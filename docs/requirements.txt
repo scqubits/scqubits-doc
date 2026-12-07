@@ -7,14 +7,13 @@ ipywidgets
 matplotlib>=3.5.1
 nbsphinx
 numpy>=1.14.2
-pandoc
 pathos
 pygments>=2.4.1
-pydata-sphinx-theme==0.9
+pydata-sphinx-theme
 scipy>=1.1.0
-sphinx>=4.5,<9
+sphinx
 sphinx-autodoc-typehints
 sphinx-copybutton
 sphinx-design
 sphinxcontrib-napoleon
-scqubits==4.3.1
+scqubits[gui]==5.0
