@@ -84,6 +84,15 @@ The following operators are implemented for use in matrix element calculations.
     scqubits.FullZeroPi.phi_operator
     scqubits.FullZeroPi.n_theta_operator
 
+.. note::
+
+   To evaluate an operator in the energy basis, let ``FullZeroPi`` compute the
+   eigenvectors, for example with ``zero_pi.n_theta_operator(energy_esys=True)``.
+   If you supply both ``zeropi_evecs=U`` and ``energy_esys=(E, V)``, use the same
+   inner eigenvectors ``U`` used to build the Hamiltonian that gave you ``V``.
+   Changing the phase of even one column of ``U`` while keeping ``V`` fixed can
+   give incorrect matrix elements without a warning.
+
 
 Computation and visualization of matrix elements
 ------------------------------------------------
