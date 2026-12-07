@@ -31,8 +31,8 @@ scqubits is an open-source Python library for simulating superconducting qubits.
 Getting Started
 ***************
 
-After :ref:`Install` of scqubits, check out the
-:doc:`User Guide <index>`, as well as the :doc:`Jupyter Examples <example-notebooks>`.
+After :ref:`installing scqubits <install>`, :doc:`start with the basics <guide/basics/basics>`
+or explore the :doc:`Jupyter examples <example-notebooks>`.
 
 We are also building up a set of `YouTube Tutorials <https://www.youtube.com/channel/UCI43mhRw6oY01FbPuOc5CVQ>`_.
 
