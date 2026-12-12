@@ -9,6 +9,7 @@ import sys
 
 sys.path.append(os.path.abspath("sphinxext"))
 
+import numpy as np
 import scqubits
 
 # -- Project information -----------------------------------------------------
@@ -107,9 +108,8 @@ autodoc_typehints = "description"
 autodoc_type_aliases = {
     "QuantumSys": "scqubits.utils.typedefs.QuantumSys",
 }
-autodoc_default_options = {
-    "exclude-members": "_ctypes, _ctypes.data, _ctypes.shape, _ctypes.strides, _ctypes.data_as, _ctypes.shape_as, _ctypes.strides_as"
-}
+# Keep the class summary tables in sync with autodoc's ndarray exclusion.
+autosummary_context = {"ndarray_members": dir(np.ndarray)}
 autosectionlabel_prefix_document = True
 autosummary_generate = True
 
