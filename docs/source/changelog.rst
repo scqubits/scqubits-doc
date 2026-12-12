@@ -85,7 +85,7 @@ Version 4.3
     - `HilbertSpace.dressed_state_component()` and `ParameterSweep.dressed_state_component()`. These provide the probability of occupying particular bare states when the 
       system is in an eigenstate.
     - For a non-dispersively coupled system, the eigenstates labeling by overlap might fail. Instead, we can use the branch analysis method to get a reliable labeling, 
-      following Dumas et al. (2024). Try this functionality by `HilbertSpace.generate_lookup(ordering="LX")` or `ParameterSweep(..., labeling_scheme="LX")`. For more info 
+      following Dumas et al. [Dumas2024]_. Try this functionality by `HilbertSpace.generate_lookup(ordering="LX")` or `ParameterSweep(..., labeling_scheme="LX")`. For more info
       about the use and the implementation, please refer to the documentation and the docstrings.
     - Migrated to `pyproject.toml` from `setup.py` for installation with pip.
 
