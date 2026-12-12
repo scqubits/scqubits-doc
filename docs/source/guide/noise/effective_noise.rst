@@ -23,13 +23,10 @@ as well as depolarization channels. This total :math:`T_{2}` time is defined as
 
 where :math:`k` (:math:`j`) runs over all relevant pure-dephasing (depolarization) channels.
 
-scqubits enables the evaluation of these effective coherence times. By default, the noise channels that are included in the calculation,
-can be shown using the ``effective_noise_channels`` method for each qubit. Note that this list may not include all the noise 
-channels that can actually be calculated for any given qubit, to see a list of those, the ``supported_noise_channels`` method 
-could be used. Users can also explicitly specify what noise processes should be included in effective noise calculations. 
-
-
-Calculating :math:`T_1` and :math:`T_2` can be done via the methods ``t1_effective`` and ``t2_effective`` respectively.
+By default, ``t2_effective()`` uses the channels listed by
+``qubit.effective_noise_channels()``, and ``t1_effective()`` uses the
+relaxation channels from that list. To choose a different set, pass
+``noise_channels`` with names from ``qubit.supported_noise_channels()``.
 
 Choosing times or rates
 -----------------------
@@ -51,22 +48,7 @@ or its reciprocal. This also applies to ``plot_t1_effective_vs_paramvals``
 and ``plot_t2_effective_vs_paramvals``. These four methods warn and ignore
 ``get_rate`` in ``common_noise_options`` or channel-specific dictionaries.
 
-When plotting **individual channels** with ``plot_coherence_vs_paramvals``,
-you can instead choose the quantity for each subplot. For example, this plots
-the capacitive relaxation rate and the flux dephasing time:
-
-.. code-block:: python
-
-    tune_tmon.plot_coherence_vs_paramvals(
-        "flux", flux_vals,
-        noise_channels=["t1_capacitive", ("tphi_1_over_f_flux", {"get_rate": False})],
-        get_rate=True,
-    )
-
-For this plot, a channel-specific setting takes priority over the direct
-argument. If the direct argument is omitted, ``common_noise_options`` can
-still supply ``get_rate``. If the two disagree, the direct argument wins
-and scqubits issues a warning. The default is to plot times.
-
-For the complete method signatures, see the :ref:`API documentation <apidoc>`.
+For examples of plotting individual channels, changing units, and comparing
+effective coherence times on the same axes, see
+:doc:`Calculations and Visualization <ipynb/visualization>`.
 
