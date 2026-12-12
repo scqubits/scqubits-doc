@@ -16,4 +16,4 @@ sphinx-autodoc-typehints
 sphinx-copybutton
 sphinx-design
 sphinxcontrib-napoleon
-scqubits[gui]==5.0
+scqubits[gui] @ git+https://github.com/scqubits/scqubits.git@peterg_testing
